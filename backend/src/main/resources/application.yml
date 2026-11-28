@@ -1,0 +1,48 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: skillbridge-ai-backend
+
+  # MySQL Real-Time Database Configuration
+  datasource:
+    url: ${MYSQL_URL:jdbc:mysql://localhost:3306/skillbridge_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  servlet:
+    multipart:
+      max-file-size: 15MB
+      max-request-size: 15MB
+
+  # Spring AI connected to Google Gemini (OpenAI-compatible endpoint)
+  ai:
+    openai:
+      api-key: ${GEMINI_API_KEY:not-configured}
+      base-url: https://generativelanguage.googleapis.com/v1beta/openai
+      chat:
+        options:
+          model: ${GEMINI_MODEL:gemini-2.5-flash}
+          temperature: 0.25
+      embedding:
+        enabled: false
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-me-in-production-min-32-chars-secret-key}
+    expiration-ms: 86400000
+  ai:
+    gemini:
+      api-key: ${GEMINI_API_KEY:}
+      model: ${GEMINI_MODEL:gemini-2.5-flash}
